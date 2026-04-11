@@ -5,9 +5,12 @@ Usage: python scripts/ingest_ofac.py
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
+from scripts.setup_db import setup
 from app.services.ofac_ingest import run_full_ingest
 
 if __name__ == "__main__":
+    print("Ensuring database schema exists...")
+    setup()
     print("Starting OFAC full ingest...")
     results = run_full_ingest()
     for r in results:
